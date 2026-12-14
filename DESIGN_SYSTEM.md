@@ -14,15 +14,8 @@ amber is what it cannot see. Nothing on the site uses amber decoratively, and
 every page carries at least one real amber boundary, not just the teal
 evidence beside it.
 
-The hero states the system before a visitor sees a single lamp or limit list.
-The homepage lede reads "Detection engineering, tested and bounded," with
-`tested` set in `--sig` and `bounded` set in `--amb` using the same
-`.article-title__signal` word-highlight idiom used elsewhere for article
-titles. That sentence is the whole color code, taught in eight words, before
-any component demonstrates it. A plain-language `.hero-role` line follows it
-immediately, translating the visual thesis into recruiter terms before the
-supporting technical detail and actions appear. The action hierarchy is one
-primary portfolio path, one résumé path, then GitHub as supporting evidence.
+The homepage opens with Rasheed Farhat's name and location. The identity
+panel links to the project index and the résumé PDF.
 
 ---
 
@@ -283,11 +276,8 @@ wayfinding before asking for a long scroll.
 
 The brand lockup gets one scoped variant, `.brand--support`: "RF" stays the
 identical size as the security site's mark, with a smaller mono
-`.brand__tag` ("/ SUPPORT") beside it, the same plate-label idiom as the
-portrait caption and the case desk's stage labels. This keeps the full mark
-narrow enough to fit the header row next to the theme toggle and menu button
-at a 320px viewport, where "RF / SUPPORT" set at the base `.brand` size would
-not.
+`.brand__tag` ("/ SUPPORT") beside it. The smaller tag fits beside the theme
+toggle and menu button at a 320px viewport.
 
 The support footer (`.support-footer`) is deliberately lighter than the
 security site's six-cell title-block footer: identity, contact, one

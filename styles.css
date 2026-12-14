@@ -1066,13 +1066,7 @@ li {
   }
 }
 
-/* ID plate ----------------------------------------------------------------
-   The rack's first module. An engraved stamp strip across the top, the
-   portrait recessed at the left inside its bezel, the name lockup and the
-   claim beside it, the actions seated on the plate's right edge. Layout
-   lives with the rest of the rack at the bottom of this file; what is here
-   is the lettering, the lamps, the bezel and the registration pass, which
-   predate the rack and are unchanged by it. */
+/* ID plate lettering and name animation --------------------------------- */
 .stamp {
   display: flex;
   align-items: center;
@@ -1095,57 +1089,7 @@ html[data-loaded="true"] .stamp {
   transition: transform 520ms var(--ease);
 }
 
-/* Portrait, mounted like the rest of the hardware: a raised bezel (same
-   edge-lit panel treatment as .plate) holding a mat and an inset photo, with
-   an engraved plate label underneath in the same idiom as the exhibit's
-   SOURCE / ARTIFACT pane labels. Desaturated to sit inside the two-accent
-   color system rather than introducing a third, arbitrary palette of skin
-   tone and necktie navy. On wide layouts it becomes its own column between
-   the copy and the exhibit, real size, not a small addendum; on narrower
-   layouts it folds back under the copy column at a smaller size. */
-.hero-id {
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  justify-self: start;
-  margin: 0 0 1.85rem;
-}
-
-.hero-id__frame {
-  width: 7.25rem;
-  aspect-ratio: 4 / 5;
-  padding: 0.4rem;
-  border: 1px solid var(--line-hi);
-  border-radius: var(--radius);
-  background: var(--panel);
-  box-shadow: inset 0 1px 0 var(--edge-top), inset 0 -1px 0 var(--edge-bottom);
-}
-
-.hero-id__frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 1px;
-  box-shadow: inset 0 0 0 1px var(--line);
-  /* The source JPEG is already toned down (gamma, saturation) so it sits
-     in the dark plate without glare. This filter only tunes contrast/brightness. */
-  filter: contrast(1.08) brightness(1.03);
-}
-
-.hero-id__plate {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  margin: 0;
-  padding-top: 0.6rem;
-  border-top: 1px solid var(--line);
-  width: 7.25rem;
-}
-
-.id-ident h1 {
+.id-plate h1 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1155,7 +1099,7 @@ html[data-loaded="true"] .stamp {
   text-transform: uppercase;
   line-height: 0.94;
   letter-spacing: -0.01em;
-  margin: 0 0 1.5rem;
+  margin: 0;
   font-variation-settings: "opsz" 60;
 }
 
@@ -1247,55 +1191,18 @@ html[data-loaded="true"] .id-name__rule {
   text-wrap: balance;
 }
 
-/* The color code, taught in the first sentence a visitor reads. Same idiom
-   as .article-title__signal, given a boundary-colored twin. */
-/* The method section's headline picks up the hero lede's own two words in
-   the hero lede's own two colors, so the thesis and the section that says
-   what the thesis costs are visibly the same sentence. One shared rule
-   each rather than a second pair of colour declarations. */
-.hero-lede__sig,
 .method-heading__sig {
   color: var(--sig);
 }
 
-.hero-lede__bound,
 .method-heading__bound {
   color: var(--amb-hi);
 }
 
-.id-role {
-  color: var(--text-hi);
-  font-size: clamp(1rem, 1.5vw, 1.12rem);
-  font-weight: 600;
-  line-height: 1.55;
-  max-width: 54ch;
-  margin: 0;
-}
-
-/* Homepage-only rhythm. These margins used to be deliberately loose: the
-   copy column stood beside the compile plate, ran shorter than it, and the
-   extra spacing kept it from reading as cut short next to a tall neighbour.
-   Retuned 2026-09-07, when the plate moved to its own full-width row below.
-   Nothing tall sits beside this column any more, so the same values now
-   just stretch three short paragraphs down the page. Pulled back to a
-   normal reading rhythm instead. Scoped to .id-ident so shared components
-   keep their defaults on every other page's hero. */
-.id-ident .hero-lede {
-  margin-bottom: 0.6rem;
-}
-
-.id-ident .id-role {
-  margin-bottom: 0;
-}
-
-.id-ident .action-row {
-  margin-top: 1.75rem;
-}
-
 @media (max-width: 47.999rem) {
-  .id-ident h1 {
+  .id-plate h1 {
     gap: 0;
-    font-size: clamp(3.1rem, 17vw, 4.6rem);
+    font-size: clamp(2.5rem, 12vw, 3.4rem);
     letter-spacing: 0.002em;
   }
 }
@@ -1320,11 +1227,6 @@ html[data-loaded="true"] .id-name__rule {
    footer. Same real Sigma-to-Wazuh content, treated as hardware. */
 
 .plate {
-  /* .plate is a bare <figure>; without this the UA default figure margin
-     (1em 40px in Chrome) insets it from its grid cell on all four sides,
-     which reads as its top edge sitting lower than .hero-id's (that one
-     zeroes its own margin explicitly) even though both start in the same
-     grid row. */
   margin: 0;
   border: 1px solid var(--line-hi);
   border-radius: var(--radius);
@@ -3946,12 +3848,8 @@ ul.tag-list {
    near the top of this file (body.support-page repoints --sig/--amb/
    --resolved), so nothing here hardcodes a hex value. */
 
-/* Brand lockup: "RF" stays the same size as the security site's mark (brand
-   recognition is unchanged) with a smaller mono "/ SUPPORT" tag beside it,
-   the same plate-label idiom as the portrait's engraved caption and the
-   case desk's uppercase bar labels. Also keeps the full mark narrow enough
-   to fit the header row next to the theme toggle and menu button at a
-   320px viewport, where "RF / SUPPORT" set at full brand size would not. */
+/* The smaller "/ SUPPORT" tag fits beside the theme and menu controls
+   at a 320px viewport. */
 .brand--support {
   gap: 0.4rem;
 }
@@ -3966,69 +3864,7 @@ ul.tag-list {
 }
 
 .support-hero {
-  display: grid;
-  gap: 1.75rem;
-  align-items: start;
   margin-bottom: 2.25rem;
-}
-
-/* Copy leads at the top left, portrait sits at the top right, and the case
-   desk spans full width underneath both. The figure stays first in the DOM
-   so the single-column phone layout keeps the small identity badge above
-   the headline; explicit placement, not `order`, does the two-column swap,
-   which keeps the intent readable. */
-@media (min-width: 42rem) {
-  .support-hero {
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 2.25rem 2.75rem;
-  }
-
-  /* .support-hero__copy deliberately does not reuse the homepage's
-     .id-ident class: that class carries a large-name h1 override
-     (.id-ident h1) meant only for the split RASHEED / FARHAT readout
-     treatment. The support hero's h1 is a plain sentence headline, so it
-     should inherit the standard .page-hero h1 sizing instead. */
-  .support-hero__copy {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .hero-id--support {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-}
-
-/* Portrait sizing for the support hero: this is a primary hero element,
-   not the homepage's folded-in identity badge, so past the two-column
-   breakpoint it scales with the viewport up to 16rem, which is 256px
-   against a 320px source PNG and so never upscales. Frame, mat, and
-   plate-label CSS is shared with .hero-id sitewide; only the width changes
-   (aspect-ratio 4/5 on .hero-id__frame derives the height from it). */
-.hero-id--support {
-  /* .hero-id's sitewide bottom margin exists to separate it from the copy
-     it folds under. Beside the copy instead, it only pads the hero out. */
-  margin-bottom: 0;
-}
-
-.hero-id--support .hero-id__frame,
-.hero-id--support .hero-id__plate {
-  width: 9.5rem;
-}
-
-@media (min-width: 42rem) {
-  .hero-id--support .hero-id__frame,
-  .hero-id--support .hero-id__plate {
-    width: clamp(9.5rem, 19vw, 16rem);
-  }
-}
-
-@media (max-width: 30rem) {
-  .hero-id--support .hero-id__frame,
-  .hero-id--support .hero-id__plate {
-    width: 5rem;
-  }
 }
 
 /* Case desk (signature) -----------------------------------------------
@@ -5211,13 +5047,6 @@ html[data-loaded="true"] .case-desk__stage--resolve:last-child .case-desk__stage
   align-items: flex-start;
 }
 
-/* The portrait is recessed rather than raised: a face set into the fascia,
-   the one well on the plate. */
-.id-plate .hero-id__frame {
-  background: var(--well);
-  box-shadow: inset 0 1px 0 var(--well-top), inset 0 -1px 0 var(--well-bottom);
-}
-
 .id-actions {
   display: flex;
   flex-wrap: wrap;
@@ -5225,9 +5054,6 @@ html[data-loaded="true"] .case-desk__stage--resolve:last-child .case-desk__stage
   gap: 0.9rem;
 }
 
-/* On phones, keep the portrait and name together as one identity block.
-   The claim and actions then use the full width, so neither is buried by a
-   tall portrait-first stack. */
 @media (max-width: 47.999rem) {
   .rack__rails,
   .module::before,
@@ -5245,81 +5071,26 @@ html[data-loaded="true"] .case-desk__stage--resolve:last-child .case-desk__stage
   }
 
   .id-plate {
-    display: grid;
-    grid-template-columns: 7.25rem minmax(0, 1fr);
-    column-gap: 1rem;
-    row-gap: 0.9rem;
-    align-items: end;
+    gap: 1.25rem;
   }
 
-  .id-plate .hero-id {
-    grid-column: 1;
-    grid-row: 1;
-    margin: 0;
-  }
-
-  .id-plate .id-ident {
-    display: contents;
-  }
-
-  .id-plate .id-ident h1 {
-    grid-column: 2;
-    grid-row: 1;
-    align-self: end;
-    margin: 0 0 0.35rem;
-    font-size: clamp(2.5rem, 12vw, 3.4rem);
-  }
-
-  .id-plate .hero-lede,
-  .id-plate .id-role,
-  .id-plate .id-actions {
-    grid-column: 1 / -1;
-  }
-
-  .id-plate .id-actions {
+  .id-actions {
+    align-self: stretch;
     gap: 0.65rem;
-    margin-top: 0.35rem;
   }
 
-  .id-plate .id-actions .button {
+  .id-actions .button {
     flex: 1 1 auto;
     padding-inline: 0.65rem;
     font-size: 0.72rem;
   }
 }
 
-/* Past 62rem the plate is a real plate: portrait spanning both rows at the
-   left, name and claim beside it, actions seated on the plate's right edge.
-   The résumé button precedes the primary in reading and tab order. */
 @media (min-width: 62rem) {
   .id-plate {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "portrait ident"
-      "portrait actions";
-    align-items: start;
-    column-gap: clamp(2rem, 4vw, 3.25rem);
-    row-gap: 1.25rem;
-  }
-
-  .id-plate .hero-id {
-    grid-area: portrait;
-    margin: 0;
-  }
-
-  .id-plate .id-ident {
-    grid-area: ident;
-  }
-
-  .id-plate .id-actions {
-    grid-area: actions;
-    justify-content: flex-end;
-  }
-
-  .id-plate .hero-id__frame,
-  .id-plate .hero-id__plate {
-    width: clamp(11rem, 15vw, 14.5rem);
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
   }
 }
 
